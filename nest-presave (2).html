@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEST APTZ — Join the Waitlist</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --terracotta: #C4622D;
+    --terracotta-light: #E8956A;
+    --terracotta-pale: #F5E6DC;
+    --espresso: #2C1A0E;
+    --espresso-mid: #4A2E1A;
+    --cream: #FAF4EC;
+    --cream-dark: #F0E6D8;
+    --warm-white: #FFFDF9;
+    --text-muted: #7A5C44;
+    --text-mid: #5A3E2A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--espresso);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250, 244, 236, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196, 98, 45, 0.12);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-box {
+    width: 36px;
+    height: 36px;
+    background: var(--espresso);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 5px;
+  }
+
+  .logo-n {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .logo-wordmark {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    line-height: 1;
+  }
+
+  .logo-nest {
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--espresso);
+    letter-spacing: 0.12em;
+  }
+
+  .logo-aptz {
+    font-weight: 700;
+    font-size: 10px;
+    color: var(--terracotta);
+    letter-spacing: 0.18em;
+  }
+
+  .nav-cta {
+    background: var(--terracotta);
+    color: var(--cream);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .nav-cta:hover { background: var(--espresso-mid); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 2rem 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,98,45,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--terracotta-pale);
+    border: 1px solid rgba(196, 98, 45, 0.25);
+    color: var(--terracotta);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 32px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .badge-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900;
+    color: var(--espresso);
+    line-height: 1.1;
+    max-width: 760px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span {
+    color: var(--terracotta);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero h1 span::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0; right: 0;
+    height: 3px;
+    background: var(--terracotta-light);
+    border-radius: 2px;
+    opacity: 0.5;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 540px;
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+
+  /* ── FORM ── */
+  .form-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(196, 98, 45, 0.15);
+    border-radius: 20px;
+    padding: 36px 40px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 4px 40px rgba(44, 26, 14, 0.08);
+  }
+
+  .form-label {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid rgba(196, 98, 45, 0.2);
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    color: var(--espresso);
+    background: var(--cream);
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus { border-color: var(--terracotta); background: var(--warm-white); }
+
+  .form-input::placeholder { color: var(--text-muted); opacity: 0.7; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .form-select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid rgba(196, 98, 45, 0.2);
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    color: var(--espresso);
+    background: var(--cream);
+    margin-bottom: 16px;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C4622D' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+
+  .form-select:focus { border-color: var(--terracotta); }
+
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--terracotta);
+    color: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 4px;
+    letter-spacing: 0.01em;
+  }
+
+  .submit-btn:hover { background: var(--espresso-mid); transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+
+  .form-fine {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--terracotta-pale);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+  }
+
+  .success-state h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--espresso);
+    margin-bottom: 10px;
+  }
+
+  .success-state p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* ── SOCIAL PROOF STRIP ── */
+  .proof-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 64px;
+    flex-wrap: wrap;
+  }
+
+  .proof-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .proof-number {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--espresso);
+  }
+
+  .proof-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+    line-height: 1.3;
+    max-width: 90px;
+  }
+
+  .proof-divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(196, 98, 45, 0.2);
+  }
+
+  /* ── SECTION: STORY ── */
+  .section {
+    padding: 100px 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    color: var(--espresso);
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  /* STORY SECTION */
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .story-text p {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    line-height: 1.85;
+    margin-bottom: 20px;
+  }
+
+  .story-text p:last-child { margin-bottom: 0; }
+
+  .story-quote {
+    border-left: 3px solid var(--terracotta);
+    padding: 20px 24px;
+    background: var(--terracotta-pale);
+    border-radius: 0 12px 12px 0;
+    margin: 32px 0;
+  }
+
+  .story-quote p {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--espresso);
+    font-style: italic;
+    line-height: 1.6;
+    margin: 0 !important;
+  }
+
+  .story-visual {
+    position: sticky;
+    top: 100px;
+  }
+
+  .founder-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(196, 98, 45, 0.15);
+    border-radius: 20px;
+    padding: 36px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .founder-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--terracotta) 0%, var(--espresso-mid) 100%);
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--cream);
+  }
+
+  .founder-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--espresso);
+    margin-bottom: 4px;
+  }
+
+  .founder-title {
+    font-size: 13px;
+    color: var(--terracotta);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+  }
+
+  .founder-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .tag {
+    background: var(--cream-dark);
+    color: var(--text-mid);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 50px;
+  }
+
+  .milestone-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(196, 98, 45, 0.15);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .milestone-card h4 {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--terracotta);
+    margin-bottom: 16px;
+  }
+
+  .milestone-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .milestone-row:last-child { margin-bottom: 0; }
+
+  .milestone-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .milestone-dot.upcoming {
+    background: none;
+    border: 2px solid rgba(196, 98, 45, 0.4);
+  }
+
+  .milestone-text {
+    font-size: 14px;
+    color: var(--text-mid);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .milestone-time {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* ── WHAT YOU GET ── */
+  .features-bg {
+    background: var(--espresso);
+    padding: 100px 2rem;
+  }
+
+  .features-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .features-inner .section-eyebrow { color: var(--terracotta-light); }
+
+  .features-inner .section-title { color: var(--cream); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .feature-card {
+    background: rgba(250, 244, 236, 0.05);
+    border: 1px solid rgba(250, 244, 236, 0.1);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: background 0.2s;
+  }
+
+  .feature-card:hover { background: rgba(250, 244, 236, 0.09); }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(196, 98, 45, 0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+  }
+
+  .feature-card h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+    color: rgba(250, 244, 236, 0.65);
+    line-height: 1.7;
+  }
+
+  .pricing-note {
+    margin-top: 48px;
+    background: rgba(196, 98, 45, 0.15);
+    border: 1px solid rgba(196, 98, 45, 0.3);
+    border-radius: 16px;
+    padding: 28px 36px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .pricing-big {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .pricing-detail {
+    flex: 1;
+  }
+
+  .pricing-detail h4 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .pricing-detail p {
+    font-size: 14px;
+    color: rgba(250, 244, 236, 0.65);
+    line-height: 1.6;
+  }
+
+  /* ── CITIES ── */
+  .cities-section {
+    padding: 100px 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .cities-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .city-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(196, 98, 45, 0.12);
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .city-card:hover {
+    border-color: rgba(196, 98, 45, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .city-card.launch {
+    background: var(--terracotta-pale);
+    border-color: rgba(196, 98, 45, 0.35);
+  }
+
+  .city-emoji { font-size: 24px; margin-bottom: 8px; }
+
+  .city-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--espresso);
+  }
+
+  .city-status {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+
+  .city-status.soon { color: var(--text-muted); }
+
+  /* ── BOTTOM CTA ── */
+  .bottom-cta {
+    background: var(--terracotta);
+    padding: 100px 2rem;
+    text-align: center;
+  }
+
+  .bottom-cta h2 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 900;
+    color: var(--cream);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .bottom-cta p {
+    color: rgba(250, 244, 236, 0.8);
+    font-size: 1.05rem;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  .bottom-cta-btn {
+    display: inline-block;
+    background: var(--espresso);
+    color: var(--cream);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 16px;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .bottom-cta-btn:hover { background: var(--espresso-mid); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--espresso);
+    padding: 40px 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(250, 244, 236, 0.08);
+  }
+
+  footer p {
+    font-size: 13px;
+    color: rgba(250, 244, 236, 0.4);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    .story-grid { grid-template-columns: 1fr; gap: 48px; }
+    .story-visual { position: static; }
+    .features-grid { grid-template-columns: 1fr; }
+    .cities-grid { grid-template-columns: repeat(3, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    .proof-strip { gap: 20px; }
+    .proof-divider { display: none; }
+    .form-card { padding: 28px 24px; }
+    .pricing-note { flex-direction: column; gap: 16px; text-align: center; }
+  }
+
+  @media (max-width: 560px) {
+    .cities-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="logo-box">
+      <span class="logo-n">N</span>
+    </div>
+    <div class="logo-wordmark">
+      <span class="logo-nest">NEST</span>
+      <span class="logo-aptz">APTZ</span>
+    </div>
+  </a>
+  <a class="nav-cta" href="#join">Get Early Access</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Launching in Dallas — 2026
+  </div>
+  <h1>
+    Finding an apartment<br>
+    should feel like <span>coming home</span>
+  </h1>
+  <p class="hero-sub">
+    NEST APTZ is an AI-powered apartment search platform built for renters who deserve better. No judgment, no pressure — just a place that actually helps you find yours.
+  </p>
+
+  <!-- FORM -->
+  <div class="form-card" id="join">
+    <div id="form-body">
+      <label class="form-label">Your name</label>
+      <input class="form-input" type="text" id="input-name" placeholder="First name" />
+
+      <label class="form-label">Email address</label>
+      <input class="form-input" type="email" id="input-email" placeholder="you@email.com" />
+
+      <div class="form-row">
+        <div>
+          <label class="form-label">City</label>
+          <select class="form-select" id="input-city">
+            <option value="">Select a city</option>
+            <option value="dallas">Dallas, TX 🚀</option>
+            <option value="austin">Austin, TX</option>
+            <option value="houston">Houston, TX</option>
+            <option value="nyc">New York, NY</option>
+            <option value="la">Los Angeles, CA</option>
+            <option value="chicago">Chicago, IL</option>
+            <option value="miami">Miami, FL</option>
+            <option value="other">Somewhere else</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">I am a...</label>
+          <select class="form-select" id="input-role">
+            <option value="">Select</option>
+            <option value="renter">Renter looking for a place</option>
+            <option value="landlord">Property owner / manager</option>
+            <option value="both">Both</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="submit-btn" onclick="handleSubmit()">Save My Spot — It's Free →</button>
+      <p class="form-fine">No spam. No pressure. Just a heads-up when your city goes live.</p>
+    </div>
+
+    <div class="success-state" id="success-state">
+      <div class="success-icon">🏠</div>
+      <h3>You're on the list!</h3>
+      <p>We'll reach out when NEST APTZ launches in your city. In the meantime, follow along on social — we'll be sharing behind-the-scenes progress as we build.</p>
+    </div>
+  </div>
+
+  <!-- SOCIAL PROOF STRIP -->
+  <div class="proof-strip">
+    <div class="proof-item">
+      <span class="proof-number">$20</span>
+      <span class="proof-label">lifetime access for renters</span>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <span class="proof-number">50+</span>
+      <span class="proof-label">cities in the roadmap</span>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-item">
+      <span class="proof-number">AI</span>
+      <span class="proof-label">powered search built for you</span>
+    </div>
+  </div>
+</section>
+
+<!-- STORY SECTION -->
+<section style="padding: 100px 2rem; max-width: 1100px; margin: 0 auto;">
+  <div class="story-grid">
+    <div class="story-text">
+      <p class="section-eyebrow">Why I built this</p>
+      <h2 class="section-title">I know what it feels like to search for a home with nothing but hope</h2>
+
+      <div class="story-quote">
+        <p>"I moved out at 18. No guidance, no real income, no idea where to start. Just me, a phone, and the hope that something would work out."</p>
+      </div>
+
+      <p>Apartment hunting is expensive, exhausting, and honestly — kind of humiliating. Every platform I used made me feel like I wasn't good enough. Too many listings with no price listed. Too many forms that asked for things I couldn't provide yet. Too much assumption that every renter has a perfect credit score, a co-signer on speed dial, and money to waste on application fees.</p>
+
+      <p>I built NEST APTZ because I believe finding a home should feel like the beginning of something good, not the beginning of being told no. It should be welcoming. It should work for people at every budget level. And it should actually help you find a place you love.</p>
+
+      <p>This isn't a big corporation. It's just me, Hayden — 22 years old, working on something I genuinely believe in. I want NEST APTZ to be the platform that existed when I needed it most. And I'm building it for everyone who still does.</p>
+    </div>
+
+    <div class="story-visual">
+      <div class="founder-card">
+        <div class="founder-avatar">H</div>
+        <div class="founder-name">Hayden</div>
+        <div class="founder-title">Founder, NEST APTZ</div>
+        <div class="founder-tags">
+          <span class="tag">Solo founder</span>
+          <span class="tag">Dallas, TX</span>
+          <span class="tag">Current renter</span>
+        </div>
+      </div>
+
+      <div class="milestone-card">
+        <h4>Launch roadmap</h4>
+        <div class="milestone-row">
+          <div class="milestone-dot"></div>
+          <span class="milestone-text">Platform 75% built</span>
+          <span class="milestone-time">✓ Done</span>
+        </div>
+        <div class="milestone-row">
+          <div class="milestone-dot"></div>
+          <span class="milestone-text">250+ DFW landlords have joined</span>
+          <span class="milestone-time">✓ Done</span>
+        </div>
+        <div class="milestone-row">
+          <div class="milestone-dot upcoming"></div>
+          <span class="milestone-text">Dallas goes live for renters</span>
+          <span class="milestone-time">Very soon</span>
+        </div>
+        <div class="milestone-row">
+          <div class="milestone-dot upcoming"></div>
+          <span class="milestone-text">Expanding to more cities in Texas</span>
+          <span class="milestone-time">Next up</span>
+        </div>
+        <div class="milestone-row">
+          <div class="milestone-dot upcoming"></div>
+          <span class="milestone-text">Mobile app launch</span>
+          <span class="milestone-time">Coming soon</span>
+        </div>
+        <div class="milestone-row">
+          <div class="milestone-dot upcoming"></div>
+          <span class="milestone-text">10+ cities live nationwide</span>
+          <span class="milestone-time">Year 1</span>
+        </div>
+        <div class="milestone-row">
+          <div class="milestone-dot upcoming"></div>
+          <span class="milestone-text">Renter community &amp; reviews</span>
+          <span class="milestone-time">Year 1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="features-bg">
+  <div class="features-inner">
+    <p class="section-eyebrow">What you get</p>
+    <h2 class="section-title">Built different from day one</h2>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI-powered search</h3>
+        <p>Tell it what you need in plain language. "Dog-friendly 1BR under $1,200 near Uptown Dallas." It gets it. No filters required.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>Rent maps by city</h3>
+        <p>See what neighborhoods actually cost before you fall in love with one. Transparent pricing, no surprises.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏠</div>
+        <h3>Direct from landlords</h3>
+        <p>Every listing comes straight from the property owner or manager. No scraped data, no outdated posts, no middleman taking a cut.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💾</div>
+        <h3>Save apartments</h3>
+        <p>Keep track of the places that feel right. Revisit them, compare them, share them. Your list, your pace.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏙️</div>
+        <h3>50+ cities coming</h3>
+        <p>Starting in Dallas and expanding fast. Wherever life takes you, NEST APTZ will be there too.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">❤️</div>
+        <h3>Built with dignity</h3>
+        <p>No judgment, no gatekeeping. Every budget level, every background. NEST APTZ is a place that welcomes you.</p>
+      </div>
+    </div>
+
+    <div class="pricing-note">
+      <div class="pricing-big">$20</div>
+      <div class="pricing-detail">
+        <h4>One-time. Lifetime access. No subscriptions.</h4>
+        <p>Pay once and search across every city NEST APTZ expands into — forever. No renewal, no monthly bill, no "premium tier." Just access to a platform that works for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CITIES -->
+<section class="cities-section">
+  <p class="section-eyebrow">Cities</p>
+  <h2 class="section-title">Starting in Dallas. Growing fast.</h2>
+
+  <div class="cities-grid">
+    <div class="city-card launch">
+      <div class="city-emoji">🤠</div>
+      <div class="city-name">Dallas</div>
+      <div class="city-status">Launching now</div>
+    </div>
+    <div class="city-card">
+      <div class="city-emoji">🎸</div>
+      <div class="city-name">Austin</div>
+      <div class="city-status soon">Coming soon</div>
+    </div>
+    <div class="city-card">
+      <div class="city-emoji">🗽</div>
+      <div class="city-name">New York</div>
+      <div class="city-status soon">Coming soon</div>
+    </div>
+    <div class="city-card">
+      <div class="city-emoji">🌴</div>
+      <div class="city-name">Los Angeles</div>
+      <div class="city-status soon">Coming soon</div>
+    </div>
+    <div class="city-card">
+      <div class="city-emoji">🍕</div>
+      <div class="city-name">Chicago</div>
+      <div class="city-status soon">Coming soon</div>
+    </div>
+    <div class="city-card">
+      <div class="city-emoji">🌉</div>
+      <div class="city-name">San Francisco</div>
+      <div class="city-status soon">Coming soon</div>
+    </div>
+    <div class="city-card">
+      <div class="city-emoji">☀️</div>
+      <div class="city-name">San Diego</div>
+      <div class="city-status soon">Coming soon</div>
+    </div>
+    <div class="city-card">
+      <div class="city-emoji">🌴</div>
+      <div class="city-name">Miami</div>
+      <div class="city-status soon">Coming soon</div>
+    </div>
+    <div class="city-card">
+      <div class="city-emoji">🚀</div>
+      <div class="city-name">Houston</div>
+      <div class="city-status soon">Coming soon</div>
+    </div>
+    <div class="city-card">
+      <div class="city-emoji">🎷</div>
+      <div class="city-name">New Orleans</div>
+      <div class="city-status soon">Coming soon</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta">
+  <h2>Your next home is out there.<br>Let's find it together.</h2>
+  <p>Join the waitlist today and be one of the first to experience NEST APTZ when it goes live in your city.</p>
+  <a class="bottom-cta-btn" href="#join">Save My Spot →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 NEST APTZ. Built with heart in Dallas, TX by Hayden. · <a href="mailto:hello@nestaptz.com" style="color: rgba(250,244,236,0.5); text-decoration: none;">hello@nestaptz.com</a></p>
+</footer>
+
+<script>
+  function handleSubmit() {
+    const name = document.getElementById('input-name').value.trim();
+    const email = document.getElementById('input-email').value.trim();
+    const city = document.getElementById('input-city').value;
+    const role = document.getElementById('input-role').value;
+
+    if (!name || !email) {
+      alert('Please enter your name and email to save your spot!');
+      return;
+    }
+
+    if (!email.includes('@')) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    document.getElementById('form-body').style.display = 'none';
+    document.getElementById('success-state').style.display = 'block';
+
+    console.log('Waitlist signup:', { name, email, city, role });
+  }
+
+  document.querySelectorAll('a[href="#join"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('join').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+</script>
+
+</body>
+</html>
