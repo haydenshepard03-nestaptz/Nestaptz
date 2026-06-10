@@ -1,0 +1,14 @@
+{
+  "name": "nest-presave",
+  "version": "1.0.0",
+  "description": "NEST APTZ - Join the Waitlist",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'Static HTML build'",
+    "lint": "echo 'No linter configured'"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.1.1"
+  }
+}
